@@ -91,6 +91,10 @@
     (keymap-set Info-mode-map "b" #'Info-history-back)
     (keymap-set Info-mode-map "f" #'Info-history-forward)))
 
+(use-package project
+  :config
+  (setq project-switch-commands #'project-find-dir))
+
 (keymap-global-set "C-c c" 'org-capture)
 
 ;; (ido-mode 1)
