@@ -14,7 +14,7 @@ return {
       vim.g.vim_markdown_conceal = 0
       vim.g.vim_markdown_folding_disabled = 1
 
-      vim.cmd([[autocmd Filetype markdown setlocal nospell]])
+      vim.cmd([[autocmd FileType markdown setlocal nospell]])
     end,
   },
 
