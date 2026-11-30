@@ -67,5 +67,9 @@ return {
 
   {
     "vlime/vlime",
+    config = function()
+      vim.cmd([[autocmd BufEnter vlime.txt set ft=help]])
+      vim.cmd([[autocmd FileType vlime_server,vlime_repl,vlime_notes nnoremap <buffer> q :q<cr>]])
+    end,
   },
 }
