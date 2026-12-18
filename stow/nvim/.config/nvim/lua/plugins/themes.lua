@@ -77,7 +77,7 @@ return {
             vim.o.guifont = "Iosevka Nerd Font:h12"
           end
 
-          return "tokyonight"
+          return "default"
         end
 
         if vim.env.TERM == "linux" then
