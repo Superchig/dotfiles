@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+
+
+def get_current_pr_endpoint():
+    url = subprocess.check_output(
+        ["gh", "pr", "view", "--json", "url", "--jq", ".url"], text=True
+    ).strip()
+    owner, repo, _, number = urlsplit(url).path.strip("/").split("/")
+    return f"repos/{owner}/{repo}/pulls/{number}"
+
+
+def gh_api(*args):
+    return subprocess.check_output(["gh", "api", *args], text=True)
+
+
+def get_pr_info(endpoint):
+    endpoint = endpoint.removesuffix("/reviews")
+    return json.loads(
+        gh_api(endpoint, "--jq", "{head: .head.sha, base: .base.sha, base_branch: .base.ref}")
+    )
+
+
+class NoReviewError(Exception):
+    pass
+
+
+def get_latest_review_commit(endpoint):
+    if not endpoint.endswith("/reviews"):
+        endpoint += "/reviews"
+    login = gh_api("user", "--jq", ".login").strip()
+    pages = json.loads(gh_api("--paginate", "--slurp", endpoint))
+
+    reviews = (
+        review
+        for page in pages
+        for review in page
+        if (review.get("user") or {}).get("login") == login
+        and review.get("submitted_at")
+    )
+    latest = max(
+        reviews, key=lambda review: (review["submitted_at"], review["id"]), default=None
+    )
+    if latest is None:
+        raise NoReviewError(f"no submitted reviews by {login}")
+    return latest["commit_id"]
+
+
+def show_review_diff(review_commit, pr_info):
+    snapshots = (("reviewed.patch", review_commit), ("current.patch", pr_info["head"]))
+    with TemporaryDirectory(prefix="git-last-review-") as directory:
+        for filename, tip in snapshots:
+            merge_base = subprocess.check_output(
+                ["git", "merge-base", pr_info["base"], tip], text=True
+            ).strip()
+            with (Path(directory) / filename).open("wb") as patch:
+                subprocess.run(
+                    [
+                        "git", "diff", "--no-color", "--no-ext-diff", "--no-textconv",
+                        "--no-relative", "--binary", merge_base, tip, "--",
+                    ],
+                    stdout=patch,
+                    check=True,
+                )
+
+        result = subprocess.run(
+            [
+                "git", "diff", "--no-index", "--no-ext-diff", "--text", "--",
+                "reviewed.patch", "current.patch",
+            ],
+            cwd=directory,
+        )
+        # A status of 1 means the patches differ, not that the command failed.
+        if result.returncode not in (0, 1):
+            result.check_returncode()
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Show how the current branch's PR diff changed since your latest review."
+    )
+    parser.parse_args()
+
+    try:
+        endpoint = get_current_pr_endpoint()
+        review_commit = get_latest_review_commit(endpoint)
+        show_review_diff(review_commit, get_pr_info(endpoint))
+    except FileNotFoundError as error:
+        parser.exit(1, f"git-last-review: {error.filename} was not found\n")
+    except subprocess.CalledProcessError as error:
+        if error.cmd[:2] == ["git", "merge-base"]:
+            parser.exit(
+                error.returncode,
+                "git-last-review: could not find a merge base; make sure the review, "
+                "head, and base commits are available locally\n",
+            )
+        parser.exit(error.returncode)
+    except NoReviewError as error:
+        parser.exit(1, f"git-last-review: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
