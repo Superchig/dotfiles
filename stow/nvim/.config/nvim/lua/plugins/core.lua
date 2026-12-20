@@ -66,10 +66,25 @@ return {
   },
 
   {
-    "vlime/vlime",
-    config = function()
-      vim.cmd([[autocmd BufEnter vlime.txt set ft=help]])
-      vim.cmd([[autocmd FileType vlime_server,vlime_repl,vlime_notes nnoremap <buffer> q :q<cr>]])
+    "kovisoft/slimv",
+    init = function()
+      vim.g.paredit_mode = false
     end,
+  },
+
+  {
+    "julienvincent/nvim-paredit",
+    config = function()
+      require("nvim-paredit").setup({
+        indent = {
+          enabled = true,
+        },
+      })
+    end,
+  },
+
+  {
+    "Olical/conjure",
+    ft = "clojure",
   },
 }
