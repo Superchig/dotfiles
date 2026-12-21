@@ -214,8 +214,6 @@ alias cgr="RUST_BACKTRACE=1 cargo run"
 alias cgt="RUST_BACKTRACE=1 cargo test"
 alias cgd="PURE_PYTHON=1 CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER=rust-gdb cargo test"
 
-alias c="claude"
-
 alias kmscon="kmscon --login -- /bin/zsh"
 
 alias aria2c="aria2c -Z -j 1 --enable-rpc --rpc-listen-port=6800"
