@@ -74,17 +74,28 @@ return {
 
   {
     "julienvincent/nvim-paredit",
-    config = function()
-      require("nvim-paredit").setup({
-        indent = {
-          enabled = true,
-        },
-      })
-    end,
+    lazy = true,
+    opts = {
+      indent = {
+        enabled = true,
+      },
+    },
+  },
+
+  {
+    "gpanders/nvim-parinfer",
+    lazy = true,
+  },
+
+  {
+    "dundalek/parpar.nvim",
+    lazy = true,
+    dependencies = { "gpanders/nvim-parinfer", "julienvincent/nvim-paredit" },
   },
 
   {
     "Olical/conjure",
     ft = "clojure",
+    dependencies = { "dundalek/parpar.nvim" },
   },
 }
