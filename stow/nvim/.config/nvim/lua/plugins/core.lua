@@ -67,6 +67,7 @@ return {
 
   {
     "kovisoft/slimv",
+    ft = "lisp",
     init = function()
       vim.g.paredit_mode = false
     end,
@@ -75,11 +76,6 @@ return {
   {
     "julienvincent/nvim-paredit",
     lazy = true,
-    opts = {
-      indent = {
-        enabled = true,
-      },
-    },
   },
 
   {
@@ -91,6 +87,15 @@ return {
     "dundalek/parpar.nvim",
     lazy = true,
     dependencies = { "gpanders/nvim-parinfer", "julienvincent/nvim-paredit" },
+    config = function()
+      local paredit = require("nvim-paredit")
+      paredit.setup({
+        -- Pass any nvim-paredit options here
+        indent = {
+          enabled = true,
+        },
+      })
+    end,
   },
 
   {
