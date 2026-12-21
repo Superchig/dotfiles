@@ -66,6 +66,36 @@ return {
   },
 
   {
+    "mfussenegger/nvim-dap",
+    config = function()
+      local dap = require("dap")
+      dap.adapters.clojure = {
+        type = "executable",
+        command = "clojure",
+        args = {
+          "-Sdeps",
+          '{:deps {uk.me.oli/clojure-dap {:mvn/version "RELEASE"}}}',
+          "-X",
+          "clojure-dap.main/run",
+        },
+      }
+
+      dap.configurations.clojure = {
+        {
+          name = "Attach to nREPL",
+          type = "clojure",
+          request = "attach",
+        },
+      }
+    end,
+  },
+
+  {
+    "igorlfs/nvim-dap-view",
+    dependencies = { "nvim-dap" },
+  },
+
+  {
     "kovisoft/slimv",
     ft = "lisp",
     init = function()
