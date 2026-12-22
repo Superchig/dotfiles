@@ -96,10 +96,21 @@ return {
   },
 
   {
-    "kovisoft/slimv",
-    ft = "lisp",
+    "vlime/vlime",
+    dependencies = { "dundalek/parpar.nvim" },
     init = function()
-      vim.g.paredit_mode = false
+      vim.cmd([[autocmd BufRead vlime.txt setlocal filetype=help]])
+
+      vim.cmd([[
+        augroup vlime_q
+          autocmd!
+        augroup END
+      ]])
+
+      vim.cmd(
+        [[autocmd Filetype vlime_repl,vlime_server,vlime_arglist,vlime_preview,vlime_notes nnoremap <buffer> q :close<cr>]]
+      )
+      vim.cmd([[autocmd Filetype vlime_sldb nmap <buffer> q a]])
     end,
   },
 
