@@ -51,6 +51,25 @@ return {
   },
 
   {
+    "HiPhish/Info.vim",
+    init = function()
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> <localleader>n <cmd>InfoNext<cr>]])
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> <localleader>p <cmd>InfoPrev<cr>]])
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> <localleader>u <cmd>InfoUp<cr>]])
+
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> <localleader>l <cmd>InfoNext<cr>]])
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> <localleader>h <cmd>InfoPrev<cr>]])
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> <localleader>k <cmd>InfoUp<cr>]])
+
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> <localleader>m <cmd>Menu<cr>]])
+
+      vim.cmd([[autocmd Filetype info nnoremap <buffer> q <cmd>bdelete<cr>]])
+
+      vim.cmd([[autocmd Filetype info nmap <buffer> <cr> K]])
+    end,
+  },
+
+  {
     "stevearc/oil.nvim",
     opts = {
       default_file_explorer = false,
@@ -100,12 +119,6 @@ return {
     dependencies = { "dundalek/parpar.nvim" },
     init = function()
       vim.cmd([[autocmd BufRead vlime.txt setlocal filetype=help]])
-
-      vim.cmd([[
-        augroup vlime_q
-          autocmd!
-        augroup END
-      ]])
 
       vim.cmd(
         [[autocmd Filetype vlime_repl,vlime_server,vlime_arglist,vlime_preview,vlime_notes nnoremap <buffer> q :close<cr>]]
