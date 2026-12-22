@@ -130,7 +130,7 @@ return {
 
   {
     "Olical/conjure",
-    ft = "clojure",
+    ft = { "clojure", "racket", "scheme", "janet", "fennel" },
     dependencies = { "dundalek/parpar.nvim" },
   },
 }
