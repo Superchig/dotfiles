@@ -13,7 +13,9 @@ vim.keymap.set("n", "gp", "<cmd>bp<cr>", { desc = "Previous buffer" })
 vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "Show LSP hover info" })
 vim.keymap.set("n", "<leader>=", vim.lsp.buf.format, { desc = "Format file with LSP" })
 
-vim.keymap.set("n", "<C-h>", "<C-w>h", { silent = true, desc = "Move to left window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { silent = true, desc = "Move to right window" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { silent = true, desc = "Move to above window" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { silent = true, desc = "Move to below window" })
+vim.keymap.set(
+  "n",
+  "<leader><C-L>",
+  [[<Cmd>nohlsearch|diffupdate|call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)|normal! <C-L><CR>]],
+  { silent = true, desc = "Clear multicursor" }
+)
