@@ -121,7 +121,7 @@ return {
       vim.cmd([[autocmd BufRead vlime.txt setlocal filetype=help]])
 
       vim.cmd(
-        [[autocmd Filetype vlime_repl,vlime_server,vlime_arglist,vlime_preview,vlime_notes nnoremap <buffer> q :close<cr>]]
+        [[autocmd Filetype vlime_repl,vlime_inspector,vlime_xref,vlime_notes,vlime_threads,vlime_server,vlime_preview,vlime_arglist,vlime_input,vlime_trace,vlime_mrepl nnoremap <buffer> q :close<cr>]]
       )
       vim.cmd([[autocmd Filetype vlime_sldb nmap <buffer> q a]])
     end,
