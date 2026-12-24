@@ -137,6 +137,8 @@ fi
 
 alias grep='grep --color=auto'
 
+alias rg='rg --hidden --iglob=!.git'
+
 alias fzf="fzf --color='hl:yellow' --color='hl+:bright-yellow:bold'"
 
 alias sbcl="rlwrap sbcl"
