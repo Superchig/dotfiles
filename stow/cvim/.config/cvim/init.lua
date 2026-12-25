@@ -1,3 +1,5 @@
+-- Options
+
 vim.opt.relativenumber = true
 vim.opt.number = true
 
@@ -11,12 +13,19 @@ vim.opt.shiftwidth = 2
 vim.opt.cursorline = true
 
 vim.opt.ttimeoutlen = 0
+vim.opt.timeoutlen = 0
 
 -- Make sure to setup `mapleader` and `maplocalleader` before
 -- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
+
+-- Keymaps
+
+vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "Show LSP hover info" })
+vim.keymap.set("n", "<leader>=", vim.lsp.buf.format, { desc = "Format file with LSP" })
+
+vim.keymap.set("n", "<leader>bd", "<CMD>:bdelete<CR>", { silent = true, desc = "Delete buffer" })
 
 vim.keymap.set("n", "H", "<CMD>:bprevious<CR>", { silent = true, desc = "Previous buffer" })
 vim.keymap.set("n", "L", "<CMD>:bnext<CR>", { silent = true, desc = "Next buffer" })
@@ -33,6 +42,25 @@ vim.keymap.set(
   { silent = true, desc = "Clear multicursor" }
 )
 
+-- Autocmds
+
+vim.cmd([[autocmd TextYankPost * lua vim.hl.hl_op({on_visual = false})]])
+
+-- Zig
+
+vim.cmd([[autocmd BufWritePost *.zig lua FormatZigUnlessLsp()]])
+
+function FormatZigUnlessLsp()
+  local zls_clients = vim.lsp.get_clients({ bufnr = 0, name = "zls" })
+  if #zls_clients >= 1 then
+    return
+  end
+
+  vim.cmd([[silent !zig fmt %]])
+end
+
+-- Lazyvim
+
 local function setup_lazyvim()
   local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
   if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -41,7 +69,7 @@ local function setup_lazyvim()
     if vim.v.shell_error ~= 0 then
       vim.api.nvim_echo({
         { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-        { out, "WarningMsg" },
+        { out,                            "WarningMsg" },
         { "\nPress any key to exit..." },
       }, true, {})
       vim.fn.getchar()
@@ -57,144 +85,24 @@ setup_lazyvim()
 require("lazy").setup({
   spec = {
     -- import your plugins from a lua/plugins directory
-    -- { import = "plugins" },
+    { import = "plugins" },
+
     {
-      "ellisonleao/gruvbox.nvim",
-      priority = 1000,
+      "stevearc/oil.nvim",
       opts = {
-        overrides = {
-          LspReferenceText = { bg = "#57514e" },
-          LspReferenceRead = { bg = "#57514e" },
-          LspReferenceWrite = { bg = "#57514e" },
-          ["@comment"] = { link = "GruvboxYellowBold" },
-        },
-      },
-    },
-
-    {
-      "folke/tokyonight.nvim",
-      priority = 1000,
-      config = function()
-        --- From https://github.com/folke/tokyonight.nvim/discussions/685
-        local styles = require("tokyonight.colors").styles
-        styles.moon = vim.tbl_extend("force", styles.moon --[[@as Palette]], {
-          customized_style = "moon",
-        })
-        require("tokyonight").setup({
-          on_highlights = function(highlights, colors)
-            local style_name = colors["customized_style"]
-            if style_name == "moon" then
-              highlights.Comment = {
-                fg = "#ffd8ab",
-                bold = true,
-              }
-            end
-          end,
-        })
-      end,
-    },
-
-    {
-      "Mofiqul/dracula.nvim",
-      lazy = false,
-      priority = 1000,
-      opts = {
-        overrides = {
-          Comment = { fg = "#FFFFA5", bold = true },
-        },
-      },
-      config = function(_, opts)
-        require("dracula").setup(opts)
-        vim.cmd([[colorscheme dracula]])
-      end,
-    },
-
-    {
-      "nvim-treesitter/nvim-treesitter",
-      build = ":TSUpdate",
-      opts = {},
-    },
-
-    {
-      "neovim/nvim-lspconfig",
-    },
-
-    {
-      "mason-org/mason.nvim",
-      lazy = true,
-      opts = {
-        firewall = {
-          enabled = true,
-        },
+        default_file_explorer = true,
       },
       config = true,
     },
 
     {
-      "mason-org/mason-lspconfig.nvim",
-      lazy = true,
-      opts = {},
-      dependencies = {
-        "mason-org/mason.nvim",
-        "neovim/nvim-lspconfig",
-      },
-      cmd = { "Mason", "MasonInstall" },
-      ft = { "lua" },
-    },
-
-    {
-      "nvim-mini/mini.nvim",
-      priority = 1000,
-      config = function()
-        require("mini.surround").setup({
-          mappings = {
-            add = "ys",
-            delete = "ds",
-            find = "",
-            find_left = "",
-            highlight = "",
-            replace = "cs",
-          },
-          search_method = "cover_or_next",
-        })
-
-        require("mini.icons").setup({})
-
-        require("mini.pairs").setup({})
-
-        -- Remap adding surrounding to Visual mode selection
-        vim.keymap.del("x", "ys")
-        vim.keymap.set("x", "S", [[:<C-u>lua MiniSurround.add('visual')<CR>]], { silent = true })
-
-        -- Make special mapping for "add surrounding for line"
-        vim.keymap.set("n", "yss", "ys_", { remap = true })
-      end,
-    },
-
-    {
-      "catppuccin/nvim",
-      name = "catppuccin",
-      priority = 1000,
-    },
-
-    {
-      "folke/snacks.nvim",
-      priority = 1000,
-      lazy = false,
-      ---@type snacks.Config
+      "folke/lazydev.nvim",
+      ft = "lua",
       opts = {
-        dashboard = { enabled = true },
-        picker = { enabled = true },
-        statuscolumn = {
-          left = { "mark" },
-          enabled = true,
+        library = {
+          "snacks.nvim",
         },
       },
-    },
-
-    {
-      "folke/which-key.nvim",
-      event = "VeryLazy",
     },
 
     {
@@ -204,30 +112,28 @@ require("lazy").setup({
         require("fff.download").download_or_build_binary()
       end,
       keys = {
-        { "<leader><space>", function() require("fff").find_files() end, desc = "Find files" },
-        { "<leader>/", function() require("fff").live_grep() end, desc = "Live search" },
+        {
+          "<leader><space>",
+          function()
+            require("fff").find_files()
+          end,
+          desc = "Find files",
+        },
+        {
+          "<leader>/",
+          function()
+            require("fff").live_grep()
+          end,
+          desc = "Live search",
+        },
       },
     },
 
-    {
-      "nvim-lualine/lualine.nvim",
-      dependencies = { "nvim-tree/nvim-web-devicons" },
-      config = true,
-    },
-
-    {
-      "lewis6991/gitsigns.nvim",
-    },
-
-    {
-      "akinsho/bufferline.nvim",
-      config = true,
-      dependencies = "nvim-tree/nvim-web-devicons",
-    },
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
-  install = { colorscheme = { "default" } },
+  install = { colorscheme = { "dracula" } },
   -- automatically check for plugin updates
   -- checker = { enabled = true },
+  change_detection = { enabled = false },
 })
