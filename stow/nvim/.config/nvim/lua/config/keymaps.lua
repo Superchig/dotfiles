@@ -12,6 +12,7 @@ vim.keymap.set("n", "gp", "<cmd>bp<cr>", { desc = "Previous buffer" })
 
 vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "Show LSP hover info" })
 vim.keymap.set("n", "<leader>=", vim.lsp.buf.format, { desc = "Format file with LSP" })
+vim.keymap.set("n", "<leader>/", Snacks.picker.files, { desc = "Pick file with Snacks" })
 
 vim.keymap.set(
   "n",
