@@ -15,6 +15,22 @@ vim.o.cursorline = true
 vim.o.ttimeoutlen = 0
 vim.o.timeoutlen = 0
 
+vim.o.foldlevel = 1000
+
+vim.o.foldmethod = "expr"
+-- Default to treesitter folding
+vim.o.foldexpr = vim.treesitter.foldexpr
+-- Prefer LSP folding if client supports it
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if client:supports_method("textDocument/foldingRange") then
+      local win = vim.api.nvim_get_current_win()
+      vim.wo[win][0].foldexpr = vim.lsp.foldexpr
+    end
+  end,
+})
+
 -- Make sure to setup `mapleader` and `maplocalleader` before
 -- loading lazy.nvim so that mappings are correct.
 vim.g.mapleader = " "
