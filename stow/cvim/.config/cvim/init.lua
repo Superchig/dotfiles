@@ -1,19 +1,19 @@
 -- Options
 
-vim.opt.relativenumber = true
-vim.opt.number = true
+vim.o.relativenumber = true
+vim.o.number = true
 
-vim.opt.hlsearch = false
+vim.o.hlsearch = false
 
-vim.opt.clipboard = "unnamedplus"
+vim.o.clipboard = "unnamedplus"
 
-vim.opt.expandtab = true
-vim.opt.shiftwidth = 2
+vim.o.expandtab = true
+vim.o.shiftwidth = 2
 
-vim.opt.cursorline = true
+vim.o.cursorline = true
 
-vim.opt.ttimeoutlen = 0
-vim.opt.timeoutlen = 0
+vim.o.ttimeoutlen = 0
+vim.o.timeoutlen = 0
 
 -- Make sure to setup `mapleader` and `maplocalleader` before
 -- loading lazy.nvim so that mappings are correct.
@@ -63,7 +63,7 @@ end
 
 local function setup_lazyvim()
   local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-  if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  if not vim.uv.fs_stat(lazypath) then
     local lazyrepo = "https://github.com/folke/lazy.nvim.git"
     local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
     if vim.v.shell_error ~= 0 then
@@ -96,16 +96,6 @@ require("lazy").setup({
     },
 
     {
-      "folke/lazydev.nvim",
-      ft = "lua",
-      opts = {
-        library = {
-          "snacks.nvim",
-        },
-      },
-    },
-
-    {
       "dmtrKovalenko/fff",
       lazy = false,
       build = function()
@@ -128,7 +118,6 @@ require("lazy").setup({
         },
       },
     },
-
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
@@ -137,3 +126,6 @@ require("lazy").setup({
   -- checker = { enabled = true },
   change_detection = { enabled = false },
 })
+
+vim.keymap.set("n", "<Leader>cl", "<CMD>:Lazy<CR>", { silent = true, desc = "Open lazy.nvim UI" })
+vim.keymap.set("n", "<Leader>cm", "<CMD>:Mason<CR>", { silent = true, desc = "Open mason UI" })

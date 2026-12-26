@@ -31,4 +31,37 @@ return {
     cmd = { "Mason", "MasonInstall" },
     ft = { "lua" },
   },
+
+  {
+    "saghen/blink.cmp",
+    version = "*",
+    dependencies = {
+      "saghen/blink.lib",
+    },
+    build = function()
+      require("blink.cmp").download():pwait()
+    end,
+    ---@module "blink.cmp"
+    ---@type blink.cmp.Config
+    opts = {
+      enabled = function()
+        return vim.tbl_contains({ "lua", "python" }, vim.bo.filetype)
+      end,
+      fuzzy = { implementation = "rust" },
+      keymap = {
+        preset = "enter",
+      },
+      cmdline = {
+        -- keymap = { preset = "inherit" },
+        completion = { menu = { auto_show = true } },
+      },
+      completion = {
+        list = {
+          selection = {
+            preselect = false,
+          },
+        },
+      },
+    },
+  },
 }
