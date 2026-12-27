@@ -56,7 +56,7 @@ local function find_formatters()
       end
     end
   end
-  
+
   return {
     formatters = formatters,
     formatters_by_ft = formatters_by_ft,
@@ -68,6 +68,8 @@ return {
     "stevearc/conform.nvim",
     lazy = true,
     opts = function()
+      vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+
       local f = find_formatters()
 
       return {
@@ -78,6 +80,6 @@ return {
         formatters = f.formatters,
         formatters_by_ft = f.formatters_by_ft,
       }
-    end, 
+    end,
   },
 }
