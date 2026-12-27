@@ -107,14 +107,6 @@ return {
         end,
         desc = "LSP Workspace Symbols",
       },
-
-      {
-        "<leader>cd",
-        function()
-          Snacks.picker.diagnostics()
-        end,
-        desc = "Diagnostics",
-      },
     },
   },
 }

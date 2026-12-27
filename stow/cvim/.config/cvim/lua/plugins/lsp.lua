@@ -7,6 +7,41 @@ return {
 
   {
     "neovim/nvim-lspconfig",
+    config = function()
+      vim.lsp.config("zls", {
+        settings = {
+          zls = {
+            build_on_save_args = {"-fincremental"},
+          },
+        },
+      })
+
+      vim.keymap.set(
+        "n",
+        "[e",
+        function()
+          vim.diagnostic.jump({ severity = vim.diagnostic.severity.ERROR, count = -1 })
+        end,
+        {
+          silent = true,
+          desc = "Go to previous error",
+        }
+      )
+
+      vim.keymap.set(
+        "n",
+        "]e",
+        function()
+          vim.diagnostic.jump({ severity = vim.diagnostic.severity.ERROR, count = 1 })
+        end,
+        {
+          silent = true,
+          desc = "Go to next error",
+        }
+      )
+      
+      vim.keymap.set("n", "<Leader>cd", vim.diagnostic.open_float, { silent = true, desc = "Show diagnostics in floating window" })
+    end,
   },
 
   {
@@ -29,7 +64,7 @@ return {
       "neovim/nvim-lspconfig",
     },
     cmd = { "Mason", "MasonInstall" },
-    ft = { "lua" },
+    ft = { "lua", "zig" },
   },
 
   {
@@ -63,5 +98,18 @@ return {
         },
       },
     },
+  },
+
+  {
+    "folke/trouble.nvim",
+    cmd = "Trouble",
+    opts = {},
+    keys = {
+      {
+        "<leader>xx",
+        "<cmd>Trouble diagnostics toggle<cr>",
+        desc = "Diagnostics (Trouble)",
+      },
+    }
   },
 }
