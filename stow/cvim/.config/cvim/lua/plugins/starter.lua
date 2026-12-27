@@ -34,11 +34,32 @@ return {
     lazy = false,
     ---@type snacks.Config
     opts = {
-      dashboard = { enabled = true },
-      picker = { enabled = true },
-      statuscolumn = {
-        left = { "mark" },
+      dashboard = {
         enabled = true,
+        preset =  {
+          keys = {
+            { icon = " ", key = "f", desc = "Find File", action = ":lua require('fff').find_files()" },
+            { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+            { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+            {
+              icon = " ", key = "c", desc = "Config",
+              action = function()
+                vim.cmd.chdir(vim.fn.stdpath("config"))
+                require("fff").find_files()
+              end,
+            },
+            { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
+            { icon = "", key = "m", desc = "Mason", action = ":Mason" },
+            { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+          },
+        },
+      },
+
+      picker = { enabled = true },
+
+      statuscolumn = {
+        enabled = true,
+        left = { "mark" },
       },
     },
     keys = {
