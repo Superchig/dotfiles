@@ -83,17 +83,19 @@ function ExitSensibly()
   end
 end
 
-vim.api.nvim_create_autocmd(
-  "FileType",
-  {
-    pattern = "help",
-    callback = function(event)
-      vim.api.nvim_create_autocmd("BufWinEnter", { buffer = event.buf, callback = function(event) MoveSplitWindowSensibly(event.win) end })
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "help",
+  callback = function(event)
+    vim.api.nvim_create_autocmd("BufWinEnter", {
+      buffer = event.buf,
+      callback = function(event)
+        MoveSplitWindowSensibly(event.win)
+      end,
+    })
 
-      vim.keymap.set("n", "q", ExitSensibly, { buf = event.buf, silent = true, desc = "Exit help" })
-    end,
-  }
-)
+    vim.keymap.set("n", "q", ExitSensibly, { buf = event.buf, silent = true, desc = "Exit help" })
+  end,
+})
 
 -- Zig
 
@@ -118,7 +120,7 @@ local function setup_lazyvim()
     if vim.v.shell_error ~= 0 then
       vim.api.nvim_echo({
         { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-        { out,                            "WarningMsg" },
+        { out, "WarningMsg" },
         { "\nPress any key to exit..." },
       }, true, {})
       vim.fn.getchar()

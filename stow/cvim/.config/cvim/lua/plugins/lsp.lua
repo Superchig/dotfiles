@@ -62,6 +62,7 @@ return {
     dependencies = {
       "mason-org/mason.nvim",
       "neovim/nvim-lspconfig",
+      "stevearc/conform.nvim",
     },
     cmd = { "Mason", "MasonInstall" },
     ft = { "lua", "zig" },
