@@ -63,6 +63,10 @@ return {
       },
     },
     keys = {
+      {
+        "<Leader>hh", function() Snacks.picker.help() end, desc = "Find help page",
+      },
+
       -- LSP
       {
         "gd",

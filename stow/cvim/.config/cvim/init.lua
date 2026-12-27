@@ -17,6 +17,8 @@ vim.o.timeoutlen = 0
 
 vim.o.foldlevel = 1000
 
+vim.o.wrap = false
+
 vim.o.foldmethod = "expr"
 -- Default to treesitter folding
 vim.o.foldexpr = vim.treesitter.foldexpr
@@ -61,6 +63,37 @@ vim.keymap.set(
 -- Autocmds
 
 vim.cmd([[autocmd TextYankPost * lua vim.hl.hl_op({on_visual = false})]])
+
+-- Help
+
+function MoveSplitWindowSensibly(win)
+  local win = win or 0
+
+  local config = vim.api.nvim_win_get_config(win)
+  if config.width / 2 > 80 then
+    vim.cmd.wincmd("L")
+  end
+end
+
+function ExitSensibly()
+  if #vim.api.nvim_tabpage_list_wins(0) > 1 then
+    vim.cmd.close()
+  else
+    vim.cmd.bdelete()
+  end
+end
+
+vim.api.nvim_create_autocmd(
+  "FileType",
+  {
+    pattern = "help",
+    callback = function(event)
+      vim.api.nvim_create_autocmd("BufWinEnter", { buffer = event.buf, callback = function(event) MoveSplitWindowSensibly(event.win) end })
+
+      vim.keymap.set("n", "q", ExitSensibly, { buf = event.buf, silent = true, desc = "Exit help" })
+    end,
+  }
+)
 
 -- Zig
 
