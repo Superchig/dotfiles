@@ -5,6 +5,7 @@ gui:
       - reverse
     selectedRangeBgColor:
       - reverse
+  separateStagedAndUnstagedFiles: false
 keybinding:
   universal:
     return: q
