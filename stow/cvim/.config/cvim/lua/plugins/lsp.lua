@@ -45,6 +45,8 @@ return {
         vim.diagnostic.open_float,
         { silent = true, desc = "Show diagnostics in floating window" }
       )
+
+      vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { silent = true, desc = "Rename" })
     end,
   },
 
