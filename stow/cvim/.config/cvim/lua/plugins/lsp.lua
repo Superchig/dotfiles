@@ -75,7 +75,7 @@ return {
 
   {
     "saghen/blink.cmp",
-    lazy = true,
+    event = "VeryLazy",
     version = "*",
     dependencies = {
       "saghen/blink.lib",
@@ -89,17 +89,26 @@ return {
       fuzzy = { implementation = "rust" },
       keymap = {
         preset = "enter",
+        ["C-y"] = { "select_and_accept" },
       },
       cmdline = {
-        completion = { menu = { auto_show = true } },
-      },
-      completion = {
-        list = {
-          selection = {
-            preselect = false,
-          },
+        completion = {
+          menu = { auto_show = true },
+          list = { selection = { preselect = false } },
+          ghost_text = { enabled = true },
         },
       },
+      completion = {
+        documentation = {
+          auto_show = true,
+          auto_show_delay_ms = 50,
+          treesitter_highlighting = false,
+        },
+      },
+      sources = {
+        default = { "lsp", "path", "snippets" },
+      },
+      snippets = { preset = "mini_snippets" },
     },
   },
 

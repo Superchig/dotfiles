@@ -19,6 +19,15 @@ return {
 
       require("mini.pairs").setup({})
 
+      local gen_loader = require("mini.snippets").gen_loader
+
+      require("mini.snippets").setup({
+        snippets = {
+          -- Read from ~/.config/cvim/snippets/
+          gen_loader.from_lang(),
+        },
+      })
+
       -- Remap adding surrounding to Visual mode selection
       vim.keymap.del("x", "ys")
       vim.keymap.set("x", "S", [[:<C-u>lua MiniSurround.add('visual')<CR>]], { silent = true })
