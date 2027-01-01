@@ -66,6 +66,7 @@ return {
       {
         "<Leader>hh", function() Snacks.picker.help() end, desc = "Find help page",
       },
+     { "<Leader>bb" , function() Snacks.picker.buffers() end, desc = "Switch to buffer" },
 
       -- LSP
       {
