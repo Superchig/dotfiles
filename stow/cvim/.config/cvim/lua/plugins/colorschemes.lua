@@ -45,10 +45,6 @@ return {
         Comment = { fg = "#FFFFA5", bold = true },
       },
     },
-    config = function(_, opts)
-      require("dracula").setup(opts)
-      vim.cmd([[colorscheme dracula]])
-    end,
   },
 
   {

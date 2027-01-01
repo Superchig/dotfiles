@@ -110,6 +110,10 @@ function FormatZigUnlessLsp()
   vim.cmd([[silent !zig fmt %]])
 end
 
+-- Set colorscheme
+
+Colorscheme = "dracula"
+
 -- Lazyvim
 
 local function setup_lazyvim()
@@ -172,11 +176,13 @@ require("lazy").setup({
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
-  install = { colorscheme = { "dracula" } },
+  install = { colorscheme = { Colorscheme } },
   -- automatically check for plugin updates
   -- checker = { enabled = true },
   change_detection = { enabled = false },
 })
+
+vim.cmd([[colorscheme ]] .. Colorscheme)
 
 vim.keymap.set("n", "<Leader>cl", "<CMD>:Lazy<CR>", { silent = true, desc = "Open lazy.nvim UI" })
 vim.keymap.set("n", "<Leader>cm", "<CMD>:Mason<CR>", { silent = true, desc = "Open mason UI" })
