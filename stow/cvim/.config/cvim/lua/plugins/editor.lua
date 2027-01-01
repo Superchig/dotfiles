@@ -22,9 +22,9 @@ return {
         lualine_x = { "encoding", "fileformat", "filetype" },
         lualine_y = { "progress" },
         lualine_z = { "location" },
-      }
+      },
     },
-    config = true
+    config = true,
   },
 
   {
@@ -33,7 +33,11 @@ return {
 
   {
     "akinsho/bufferline.nvim",
-    config = true,
+    opts = {
+      options = {
+        always_show_bufferline = false,
+      },
+    },
     dependencies = "nvim-tree/nvim-web-devicons",
   },
 }
