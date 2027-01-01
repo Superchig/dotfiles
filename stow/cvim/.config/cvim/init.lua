@@ -12,8 +12,8 @@ vim.o.shiftwidth = 2
 
 vim.o.cursorline = true
 
-vim.o.ttimeoutlen = 0
-vim.o.timeoutlen = 0
+-- vim.o.ttimeoutlen = 0
+-- vim.o.timeoutlen = 0
 
 vim.o.foldlevel = 1000
 
