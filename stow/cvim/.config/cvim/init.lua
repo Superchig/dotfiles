@@ -4,6 +4,8 @@ vim.o.relativenumber = true
 vim.o.number = true
 
 vim.o.hlsearch = false
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
 vim.o.clipboard = "unnamedplus"
 
@@ -18,6 +20,14 @@ vim.o.cursorline = true
 vim.o.foldlevel = 1000
 
 vim.o.wrap = false
+
+vim.o.smartindent = true
+
+vim.o.splitbelow = true
+vim.o.splitright = true
+
+vim.undofile = true
+vim.undolevels = 10000
 
 vim.o.foldmethod = "expr"
 -- Default to treesitter folding
