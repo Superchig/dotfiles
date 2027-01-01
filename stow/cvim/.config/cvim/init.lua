@@ -112,7 +112,13 @@ end
 
 -- Set colorscheme
 
-Colorscheme = "dracula"
+local uv = require("luv")
+
+if uv.os_gethostname() == "msi" then
+  Colorscheme = "gruvbox"
+else
+  Colorscheme = "dracula"
+end
 
 -- Lazyvim
 
