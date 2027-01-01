@@ -1,7 +1,7 @@
 return {
   {
     "nvim-mini/mini.nvim",
-    priority = 1000,
+    event = "VeryLazy",
     config = function()
       require("mini.surround").setup({
         mappings = {
@@ -36,13 +36,15 @@ return {
     opts = {
       dashboard = {
         enabled = true,
-        preset =  {
+        preset = {
           keys = {
             { icon = " ", key = "f", desc = "Find File", action = ":lua require('fff').find_files()" },
             { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
             { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
             {
-              icon = " ", key = "c", desc = "Config",
+              icon = " ",
+              key = "c",
+              desc = "Config",
               action = function()
                 vim.cmd.chdir(vim.fn.stdpath("config"))
                 require("fff").find_files()
@@ -64,9 +66,19 @@ return {
     },
     keys = {
       {
-        "<Leader>hh", function() Snacks.picker.help() end, desc = "Find help page",
+        "<Leader>hh",
+        function()
+          Snacks.picker.help()
+        end,
+        desc = "Find help page",
       },
-     { "<Leader>bb" , function() Snacks.picker.buffers() end, desc = "Switch to buffer" },
+      {
+        "<Leader>bb",
+        function()
+          Snacks.picker.buffers()
+        end,
+        desc = "Switch to buffer",
+      },
 
       -- LSP
       {

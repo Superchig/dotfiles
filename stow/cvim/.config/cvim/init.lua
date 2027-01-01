@@ -142,14 +142,22 @@ end
 
 setup_lazyvim()
 
+local lazy_event = require("lazy.core.handler.event")
+lazy_event.mappings.LazyFile = { id = "LazyFile", event = { "BufReadPost", "BufNewFile", "BufWritePre" } }
+lazy_event.mappings["User LazyFile"] = lazy_event.mappings.LazyFile
+
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = {
     -- import your plugins from a lua/plugins directory
     { import = "plugins" },
+    { import = "plugins/languages" },
 
     {
       "stevearc/oil.nvim",
+      lazy = true,
+      event = "LazyFile",
+      cmd = { "Oil" },
       opts = {
         default_file_explorer = true,
       },

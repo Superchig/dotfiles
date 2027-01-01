@@ -29,10 +29,14 @@ return {
 
   {
     "lewis6991/gitsigns.nvim",
+    lazy = true,
+    event = "VeryLazy",
   },
 
   {
     "akinsho/bufferline.nvim",
+    lazy = true,
+    event = "LazyFile",
     opts = {
       options = {
         always_show_bufferline = false,
