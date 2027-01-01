@@ -77,6 +77,9 @@
 (keymap-global-set "C-c i" #'edit-init-el)
 (keymap-global-set "<f12>" #'edit-init-el)
 
+(when (eq system-type 'gnu/linux)
+  (normal-erase-is-backspace-mode 't))
+
 (setq Info-default-directory-list '("~/.emacs.d/info"))
 
 (use-package org
@@ -327,7 +330,9 @@
 		 '(qlot-ros-sbcl ("qlot" "exec" "ros" "run" "--" "--dynamic-space-size" "4Gb"))))
   
   (setq sly-description-autofocus t)
-  (setq common-lisp-hyperspec-root (format "file://%s/docs/HyperSpec/" (getenv "HOME"))))
+  (setq common-lisp-hyperspec-root
+	;; (format "file://%s/Documents/programming/scheme/common-lisp/HyperSpec/" (getenv "HOME")))
+	"http://localhost:8000/"))
 
 (use-package sly-asdf
   :ensure t
